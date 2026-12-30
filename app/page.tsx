@@ -1,258 +1,254 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Compass,
-  HandCoins,
-  Target,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { Eyebrow } from "@/components/eyebrow";
-import { GradientBackdrop } from "@/components/gradient-backdrop";
-import { StatStrip } from "@/components/stat-strip";
-import { TrackCard } from "@/components/track-card";
-import { CtaBand } from "@/components/cta-band";
+import { AdireStrip } from "@/components/adire";
+import { ButtonLink, H2, SPLIT } from "@/components/blocks";
 import { ContactForm } from "@/components/contact-form";
-import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
-import { CONTACT, GAINS, TRACKS, APPLY_FORM_URL, TESTIMONIALS } from "@/lib/site-data";
+import { Img } from "@/components/img";
+import { Motion } from "@/components/motion";
+import { Ticker } from "@/components/ticker";
+import { ABOUT, APPLY_URL, CONTACT, HOME_TRACKS, ROADMAP, STATS, TESTIMONIALS, TRACKS, textOn, trackBySlug } from "@/lib/site-data";
+
+const STAT = { fontSize: "clamp(40px, 4.6vw, 66px)", lineHeight: 1, letterSpacing: "-0.04em", fontWeight: 800 } as const;
+const BIG_H2 = { ...H2, fontSize: "clamp(38px, 5.6vw, 80px)" };
 
 export default function HomePage() {
-  const featuredTracks = TRACKS.slice(0, 6);
-  const testimonial = TESTIMONIALS[0];
-
+  const quote = TESTIMONIALS[2];
   return (
-    <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <GradientBackdrop />
-        <div className="container-page py-20 sm:py-28">
-          <RevealGroup className="mx-auto max-w-3xl text-center">
-            <RevealItem>
-              <Eyebrow>Anyone can be a tech pro with MicroTech Africa</Eyebrow>
-            </RevealItem>
-            <RevealItem>
-              <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-6xl">
-                Become tech-skilled in just{" "}
-                <span className="text-primary">six weeks</span>
-              </h1>
-            </RevealItem>
-            <RevealItem>
-              <p className="mx-auto mt-6 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-                From clueless to confident — MicroTech helps beginners master
-                in-demand digital skills through hands-on training and real
-                projects. Choose your path, build a portfolio, get job-ready.
-                No prior experience needed.
-              </p>
-            </RevealItem>
-            <RevealItem>
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a
-                  href={APPLY_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ size: "lg" }), "h-12 w-full rounded-full px-7 text-base transition-transform hover:scale-105 sm:w-auto")}
-                >
-                  Apply Now
-                  <ArrowUpRight className="size-4" />
-                </a>
-                <Link
-                  href="/training-tracks"
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "lg" }),
-                    "h-12 w-full rounded-full px-7 text-base transition-transform hover:scale-105 sm:w-auto"
-                  )}
-                >
-                  Explore Training Tracks
-                  <ArrowRight className="size-4" />
-                </Link>
-              </div>
-            </RevealItem>
-          </RevealGroup>
-
-          <Reveal delay={0.15} className="mx-auto mt-20 max-w-4xl rounded-3xl border border-border bg-card/70 p-8 shadow-sm backdrop-blur sm:p-10">
-            <StatStrip />
-          </Reveal>
+    <Motion>
+      {/* Hero mosaic */}
+      <section className="q" style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gridAutoRows: "244px" }}>
+        <div
+          data-m="left 0"
+          className="full"
+          style={{
+            gridColumn: "span 4",
+            gridRow: "span 2",
+            background: "#FFC93C",
+            padding: "clamp(28px, 3.4vw, 52px)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: "28px",
+          }}
+        >
+          <h1 data-m="rise 300" style={{ margin: 0, fontWeight: 800, fontSize: "clamp(48px, 8vw, 116px)", lineHeight: 0.92, letterSpacing: "-0.045em" }}>
+            Become <span style={{ whiteSpace: "nowrap" }}>tech-skilled</span>{" "}in just six{"\u00a0"}weeks
+          </h1>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "18px 32px" }}>
+            <ButtonLink href={APPLY_URL} style={{ alignSelf: "auto" }}>
+              Apply Now
+            </ButtonLink>
+            <p style={{ margin: 0, flex: "1 1 320px", maxWidth: "480px", fontWeight: 500 }}>
+              Live classes, real projects and a portfolio. No prior experience needed.
+            </p>
+          </div>
+        </div>
+        <div data-m="down 250" className="full" style={{ gridColumn: "span 2", gridRow: "span 2", overflow: "hidden" }}>
+          <Img
+            name="hero-fist"
+            alt="A smiling young Nigerian man raising his fist against a yellow wall"
+            eager
+            sizes="(max-width: 900px) 100vw, 34vw"
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "40% 50%" }}
+          />
+        </div>
+        <div
+          className="st"
+          data-m="up 350"
+          style={{ background: "#0C5A06", color: "#FFFFFF", padding: "26px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}
+        >
+          <strong className="stat" style={STAT} data-m="count 0">
+            {STATS[0].value}
+          </strong>
+          <span>{STATS[0].label}</span>
+        </div>
+        <div data-m="up 430" style={{ overflow: "hidden" }}>
+          <Img
+            name="student-afro"
+            alt="A student with a natural afro laughing on a video call"
+            sizes="(max-width: 900px) 50vw, 17vw"
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </div>
+        <svg aria-hidden="true" width="100%" height="100%" style={{ display: "block", minHeight: "190px", overflow: "hidden" }}>
+          <rect data-m="driftA 0" width="150%" height="100%" fill="url(#adireA)" />
+        </svg>
+        <div data-m="up 590" style={{ overflow: "hidden" }}>
+          <Img
+            name="student-hijab"
+            alt="A student in a green hijab taking notes in class"
+            sizes="(max-width: 900px) 50vw, 17vw"
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </div>
+        <div className="st" data-m="up 670" style={{ background: "#7BE04F", padding: "26px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <strong className="stat" style={STAT} data-m="count 0">
+            {STATS[1].value}
+          </strong>
+          <span>{STATS[1].label}</span>
+        </div>
+        <div data-m="up 750" style={{ overflow: "hidden" }}>
+          <Img
+            name="student-hoodie"
+            alt="A student in an orange hoodie raising his hand in class"
+            sizes="(max-width: 900px) 50vw, 17vw"
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
         </div>
       </section>
+
+      <Ticker items={TRACKS.map((t) => t.name)} />
 
       {/* About */}
-      <section id="about" className="container-page py-20 sm:py-28">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>About Us</Eyebrow>
-          <h2 className="mt-5 font-display text-3xl font-semibold text-foreground sm:text-4xl">
-            Making tech skills accessible to every young African
-          </h2>
-        </Reveal>
-
-        <RevealGroup className="mt-14 grid gap-6 lg:grid-cols-3">
-          <RevealItem className="rounded-2xl border border-border bg-card p-8 transition-shadow duration-300 hover:shadow-lg hover:shadow-primary/5">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary">
-              <Compass className="size-5.5" />
-            </div>
-            <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
-              Mission
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              To make tech skills easily accessible and affordable for
-              everyone by bridging the gap through practical training,
-              power-packed live classes and, above all, scholarships — giving
-              Africans the confidence, guidance and skills to thrive in a
-              digital world.
+      <section id="about" style={{ maxWidth: "1376px", margin: "0 auto", padding: "120px 32px", boxSizing: "border-box" }}>
+        <h2 data-m="rise 0" style={{ ...BIG_H2, maxWidth: "1080px" }}>
+          Making tech skills accessible to every young African
+        </h2>
+        <div style={{ marginTop: "44px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "28px 48px" }}>
+          {ABOUT.map((a) => (
+            <p key={a.title} style={{ margin: 0 }}>
+              <strong style={{ display: "block", fontSize: "24px", fontWeight: 700 }}>{a.title}</strong>
+              {a.text}
             </p>
-          </RevealItem>
-
-          <RevealItem className="rounded-2xl border border-border bg-card p-8 transition-shadow duration-300 hover:shadow-lg hover:shadow-primary/5">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary">
-              <HandCoins className="size-5.5" />
-            </div>
-            <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
-              Values
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Accessibility, affordability and community empowerment. We
-              break barriers by providing scholarships and support, fostering
-              a culture of learning, earning, consistency and collaboration
-              that transforms lives.
-            </p>
-          </RevealItem>
-
-          <RevealItem className="rounded-2xl border border-border bg-card p-8 transition-shadow duration-300 hover:shadow-lg hover:shadow-primary/5">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary">
-              <Target className="size-5.5" />
-            </div>
-            <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
-              Goal
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              To train and inspire over 10,000 young Africans in the next
-              five years — equipping them to become visible, valuable and
-              globally competitive, without financial limitations standing in
-              the way of their dreams.
-            </p>
-          </RevealItem>
-        </RevealGroup>
-      </section>
-
-      {/* What you'll gain */}
-      <section className="bg-primary py-20 sm:py-28">
-        <div className="container-page">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <Eyebrow className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground">
-              What You&apos;ll Gain
-            </Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-semibold text-primary-foreground sm:text-4xl">
-              A program built to get you hired, not just certified
-            </h2>
-          </Reveal>
-
-          <RevealGroup className="mt-14 grid gap-6 lg:grid-cols-3">
-            {GAINS.map((gain, index) => (
-              <RevealItem
-                key={gain.title}
-                className="rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-8 transition-colors duration-300 hover:bg-primary-foreground/10"
-              >
-                <span className="font-display text-sm font-semibold text-secondary">
-                  0{index + 1}
-                </span>
-                <h3 className="mt-3 font-display text-lg font-semibold text-primary-foreground">
-                  {gain.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-primary-foreground/75">
-                  {gain.description}
-                </p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+          ))}
         </div>
       </section>
 
-      {/* Training tracks preview */}
-      <section className="container-page py-20 sm:py-28">
-        <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-xl">
-            <Eyebrow>Training Tracks</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-semibold text-foreground sm:text-4xl">
-              Eight in-demand tracks. Pick one and go deep.
+      {/* Roadmap */}
+      <section style={{ background: "#1B2472", color: "#FFFFFF" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(440px, 100%), 1fr))" }}>
+          <Img
+            data-m="left 0"
+            name="online-class"
+            alt="A student taking notes beside a laptop with classmates on a video call"
+            style={{ width: "100%", height: "100%", minHeight: "340px", objectFit: "cover" }}
+          />
+          <div style={{ padding: "clamp(32px, 5vw, 76px)" }}>
+            <h2 data-m="rise 0" style={{ ...H2, fontSize: "clamp(36px, 4.6vw, 66px)" }}>
+              The roadmap to a career in tech
             </h2>
+            <ol style={{ margin: "40px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "24px" }}>
+              {ROADMAP.map((r, i) => (
+                <li key={r.title} data-m={`rise ${(i + 1) * 100}`} style={{ display: "flex", gap: "24px" }}>
+                  <span style={{ flex: "0 0 48px", fontSize: "48px", lineHeight: 0.95, fontWeight: 800, color: "#FFC93C" }}>{i + 1}</span>
+                  <span>
+                    <strong style={{ display: "block", fontSize: "23px", fontWeight: 700 }}>{r.title}</strong>
+                    {r.home}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <Link
-            href="/training-tracks"
-            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group rounded-full")}
-          >
-            View all tracks
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </Reveal>
-
-        <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredTracks.map((track) => (
-            <RevealItem key={track.slug}>
-              <TrackCard track={track} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        </div>
       </section>
 
-      {/* Testimonial teaser */}
-      <section className="container-page pb-20 sm:pb-28">
-        <Reveal className="rounded-3xl border border-border bg-paper px-8 py-14 text-center sm:px-16">
-          <p className="font-display text-2xl leading-snug text-balance text-foreground sm:text-3xl">
-            &ldquo;{testimonial.quote}&rdquo;
+      {/* Featured tracks */}
+      <section id="tracks" style={{ padding: "120px 0 0" }}>
+        <h2 data-m="rise 0" style={{ ...BIG_H2, textWrap: "wrap", margin: "0 auto", maxWidth: "1376px", padding: "0 32px 48px", boxSizing: "border-box" }}>
+          Thirteen in-demand tracks.
+          <br />
+          Pick one and go deep.
+        </h2>
+        <Link
+          href="/training-tracks"
+          style={{ display: "block", maxWidth: "1376px", boxSizing: "border-box", margin: "-20px auto 0", padding: "0 32px 40px", fontWeight: 700, fontSize: "20px" }}
+        >
+          See all 13 tracks
+        </Link>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(520px, 100%), 1fr))" }}>
+          {HOME_TRACKS.map((h) => {
+            const t = trackBySlug(h.slug)!;
+            return (
+              <article key={t.slug} className="tile" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", minHeight: "340px" }}>
+                <div
+                  data-m="up 100"
+                  style={{
+                    background: h.bg,
+                    color: textOn(h.bg),
+                    padding: "28px",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    gap: "20px",
+                    order: h.imageFirst ? 2 : 0,
+                  }}
+                >
+                  <h3 style={{ margin: 0, fontWeight: 800, fontSize: "clamp(28px, 2.7vw, 38px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
+                    <Link href={`/training-tracks#${t.slug}`} style={{ color: "inherit", textDecoration: "none" }}>
+                      {t.name}
+                    </Link>
+                  </h3>
+                  <p style={{ margin: 0, fontSize: "17px", lineHeight: 1.42 }}>{t.short}</p>
+                </div>
+                <div className="zoom" data-m={h.imageFirst ? "right 0" : "left 0"} style={{ minHeight: "260px", maxHeight: "380px" }}>
+                  <Img
+                    name={t.image}
+                    alt={t.alt}
+                    sizes="(max-width: 900px) 100vw, 25vw"
+                    style={{ width: "100%", height: "100%", maxHeight: "380px", minHeight: "260px", objectFit: "cover", objectPosition: h.pos }}
+                  />
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Scholarship */}
+      <section id="scholarship" style={{ ...SPLIT, background: "#7BE04F" }}>
+        <div style={{ padding: "clamp(36px, 5.4vw, 84px) clamp(28px, 4vw, 60px)" }}>
+          <p data-m="count 0" style={{ margin: 0, fontWeight: 800, fontSize: "clamp(110px, 17vw, 250px)", lineHeight: 0.8, letterSpacing: "-0.06em" }}>
+            90%
           </p>
-          <p className="mt-6 text-sm font-semibold text-foreground">
-            {testimonial.name}
-          </p>
-          <p className="text-sm text-muted-foreground">{testimonial.track}</p>
-          <Link
-            href="/alumni-spotlight"
-            className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-          >
-            Read more alumni stories
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </Reveal>
+          <h2 data-m="rise 0" style={{ margin: "28px 0 0", fontWeight: 800, fontSize: "clamp(30px, 3.6vw, 50px)", lineHeight: 1, letterSpacing: "-0.035em" }}>
+            off for 500 special applicants
+          </h2>
+          <p style={{ margin: "20px 0 0", maxWidth: "46ch", fontSize: "19px" }}>Plus a chance to win a free laptop, and cash prizes for top performers.</p>
+          <ButtonLink href={APPLY_URL} style={{ marginTop: "32px" }}>
+            Claim your spot
+          </ButtonLink>
+        </div>
+        <Img
+          data-m="right 0"
+          name="four-friends"
+          alt="Four Nigerian friends laughing around laptops"
+          style={{ width: "100%", height: "100%", minHeight: "380px", maxHeight: "720px", objectFit: "cover", objectPosition: "30% 50%" }}
+        />
+      </section>
+
+      <AdireStrip variant="b" height={72} />
+
+      {/* Alumni quote */}
+      <section id="alumni" style={{ maxWidth: "1240px", margin: "0 auto", padding: "128px 32px", boxSizing: "border-box" }}>
+        <blockquote
+          data-m="rise 0"
+          style={{ margin: 0, fontWeight: 700, fontSize: "clamp(32px, 4.6vw, 66px)", lineHeight: 1.04, letterSpacing: "-0.035em", textWrap: "balance" }}
+        >
+          “{quote.quote}”
+        </blockquote>
+        <p style={{ margin: "28px 0 0" }}>
+          {quote.name}, {quote.track}
+        </p>
+        <Link href="/alumni-spotlight" style={{ display: "inline-block", padding: "10px 0", fontWeight: 700 }}>
+          Read more alumni stories
+        </Link>
       </section>
 
       {/* Contact */}
-      <section className="container-page pb-20 sm:pb-28">
-        <Reveal className="grid gap-10 rounded-3xl border border-border bg-card p-8 sm:p-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <Eyebrow>Get in Touch</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-semibold text-foreground">
-              Questions about a track, a cohort, or a partnership?
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              To speak with us regarding requests, inquiries, collaboration
-              or partnerships, reach out below and we&apos;ll get back to you
-              shortly.
-            </p>
-            <ul className="mt-8 space-y-4 text-sm text-foreground/80">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
-                {CONTACT.office}
-              </li>
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-primary" />
-                {CONTACT.phones.join(" · ")}
-              </li>
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-primary" />
-                {CONTACT.email}
-              </li>
-            </ul>
-          </div>
-          <ContactForm />
-        </Reveal>
+      <section id="contact" style={{ ...SPLIT, background: "#FFC93C" }}>
+        <div style={{ padding: "clamp(32px, 5vw, 76px) clamp(28px, 4vw, 60px)" }}>
+          <h2 data-m="rise 0" style={{ ...H2, fontSize: "clamp(34px, 4.2vw, 60px)", lineHeight: 1 }}>
+            Questions about a track, a cohort, or a partnership?
+          </h2>
+          <p style={{ margin: "28px 0 0", fontWeight: 500 }}>
+            {CONTACT.office}
+            <br />
+            {CONTACT.phones.join(" · ")}
+            <br />
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </p>
+        </div>
+        <ContactForm />
       </section>
-
-      <CtaBand
-        title="Your six weeks to a tech career start now"
-        description="Slots are limited every cohort and scholarships won't last. Apply today and take charge of your future."
-      />
-    </>
+    </Motion>
   );
 }

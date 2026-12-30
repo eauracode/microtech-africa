@@ -1,81 +1,163 @@
 import type { Metadata } from "next";
-import { Quote, Users } from "lucide-react";
-import { PageHero } from "@/components/page-hero";
-import { Eyebrow } from "@/components/eyebrow";
-import { FaqAccordion } from "@/components/faq-accordion";
-import { CtaBand } from "@/components/cta-band";
-import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
-import { TESTIMONIALS, FAQS } from "@/lib/site-data";
+import type { CSSProperties } from "react";
+import { AdireStrip } from "@/components/adire";
+import { CtaSplit, FaqList, H1, H2, PAD, SPLIT } from "@/components/blocks";
+import { Img } from "@/components/img";
+import { Motion } from "@/components/motion";
+import { ALUMNI_PROJECTS, APPLY_URL, GREEN, LIME, NAVY, TESTIMONIALS, VISIBLE_FAQS, textOn } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Alumni Spotlight | MicroTech Hub Africa",
+  title: "Alumni Spotlight",
   description:
-    "Meet MicroTech Hub Africa graduates and see how six weeks of hands-on training turned into confidence, community and new careers.",
+    "Real people, real transformation. Hear from MicroTech Africa graduates and see the portfolio projects they built in six weeks.",
 };
 
-export default function AlumniSpotlightPage() {
+function Quote({ t, bg, big, motion, minHeight }: { t: (typeof TESTIMONIALS)[number]; bg: string; big?: boolean; motion: string; minHeight: number }) {
+  const quoteStyle: CSSProperties = {
+    margin: 0,
+    fontWeight: 700,
+    fontSize: big ? "clamp(28px, 3.4vw, 50px)" : "clamp(26px, 2.5vw, 36px)",
+    lineHeight: 1.08,
+    letterSpacing: "-0.03em",
+    textWrap: "pretty",
+  };
   return (
-    <>
-      <PageHero
-        eyebrow="Alumni Spotlight"
-        title="Real people. Real transformation."
-        description="Every cohort brings expert, hands-on mentorship and high-stakes teamwork. Here's what that experience actually builds — in the words of the alumni who lived it."
-      />
+    <figure
+      data-m={motion}
+      style={{
+        margin: 0,
+        background: bg,
+        color: textOn(bg),
+        padding: PAD,
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        gap: "48px",
+        minHeight: `${minHeight}px`,
+      }}
+    >
+      <blockquote data-m="rise 250" style={quoteStyle}>
+        “{t.quote}”
+      </blockquote>
+      <figcaption style={{ fontSize: "18px" }}>
+        <strong style={{ display: "block", fontWeight: 700 }}>{t.name}</strong>
+        {t.track}
+      </figcaption>
+    </figure>
+  );
+}
 
-      <section className="container-page py-16 sm:py-24">
-        <RevealGroup className="grid gap-6 lg:grid-cols-3">
-          {TESTIMONIALS.map((testimonial) => (
-            <RevealItem key={testimonial.name + testimonial.track}>
-              <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-8 transition-shadow duration-300 hover:shadow-lg hover:shadow-primary/5">
-                <Quote className="size-7 text-secondary" />
-                <blockquote className="mt-4 flex-1 font-display text-lg leading-snug text-foreground">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-6 border-t border-border pt-4">
-                  <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.track}</p>
-                </figcaption>
-              </figure>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+export default function AlumniPage() {
+  const [first, second, third] = TESTIMONIALS;
+  return (
+    <Motion>
+      <section style={{ background: "#FFC93C", padding: PAD, paddingBottom: "clamp(48px, 5vw, 76px)" }}>
+        <h1 data-m="rise 250" style={H1}>
+          Real people. Real transformation.
+        </h1>
+        <p style={{ margin: "32px 0 0", maxWidth: "58ch", fontSize: "20px" }}>
+          Every cohort brings expert, hands-on mentorship and high-stakes teamwork. Here is what that builds, in the words of the alumni who lived it.
+        </p>
       </section>
 
-      <section className="bg-paper py-16 sm:py-24">
-        <div className="container-page">
-          <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-accent text-primary">
-              <Users className="size-6" />
-            </div>
-            <Eyebrow className="mt-6">Growing Every Cohort</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-semibold text-foreground sm:text-4xl">
-              Join a community of 3,000+ graduates
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Alumni get lifetime access to the MicroTech network — a place to
-              find collaborators, referrals, and the kind of support that
-              outlasts the six-week program.
-            </p>
-          </Reveal>
+      <AdireStrip variant="a" height={96} />
+
+      <section aria-label="Alumni stories">
+        <Quote t={first} bg={GREEN} big motion="left 0" minHeight={480} />
+        <div style={SPLIT}>
+          <Quote t={second} bg={LIME} motion="up 0" minHeight={440} />
+          <Quote t={third} bg={NAVY} motion="up 140" minHeight={440} />
         </div>
       </section>
 
-      <section className="container-page py-16 sm:py-24">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>Frequently Asked</Eyebrow>
-          <h2 className="mt-5 font-display text-3xl font-semibold text-foreground sm:text-4xl">
-            Questions alumni get asked most
+      <section>
+        <div style={{ padding: "clamp(64px, 7vw, 104px) clamp(20px, 2.2vw, 32px)", paddingBottom: "44px" }}>
+          <h2 data-m="rise 0" style={H2}>
+            What graduates build
           </h2>
-        </Reveal>
-        <Reveal delay={0.1} className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border bg-card px-6 sm:px-10">
-          <FaqAccordion items={FAQS.slice(0, 4)} />
-        </Reveal>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
+          {ALUMNI_PROJECTS.map((p, i) => (
+            <article key={p.title} data-m={`up ${i * 130}`} style={{ display: "flex", flexDirection: "column" }}>
+              <div className="zoom" style={{ aspectRatio: 1.35 }}>
+                <Img
+                  name={p.image}
+                  alt={p.alt}
+                  sizes="(max-width: 900px) 100vw, 34vw"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: p.pos }}
+                />
+              </div>
+              <div
+                style={{
+                  flex: 1,
+                  background: p.bg,
+                  color: textOn(p.bg),
+                  padding: "26px clamp(24px, 2.2vw, 32px) 30px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "28px",
+                }}
+              >
+                <div>
+                  <h3 style={{ margin: 0, fontSize: "32px", lineHeight: 1.02, fontWeight: 800, letterSpacing: "-0.03em", textWrap: "balance" }}>{p.title}</h3>
+                  <p style={{ margin: "12px 0 0" }}>{p.text}</p>
+                </div>
+                <p style={{ margin: 0, fontSize: "17px" }}>
+                  <strong style={{ display: "block" }}>{p.who}</strong>
+                  {p.track}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <CtaBand
+      <section style={SPLIT}>
+        <div
+          style={{
+            padding: PAD,
+            paddingTop: "clamp(64px, 7vw, 104px)",
+            paddingBottom: "clamp(64px, 7vw, 104px)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            gap: "24px",
+          }}
+        >
+          <h2 data-m="rise 0" style={H2}>
+            Join a community of 3,000+ graduates
+          </h2>
+          <p style={{ margin: 0, maxWidth: "48ch", fontSize: "19px" }}>
+            Alumni get lifetime access to the MicroTech network: a place to find collaborators, referrals, and the kind of support that outlasts the
+            six-week program.
+          </p>
+        </div>
+        <Img
+          data-m="right 0"
+          name="four-friends"
+          alt="Four Nigerian friends laughing around laptops"
+          style={{ width: "100%", height: "100%", objectFit: "cover", minHeight: "380px", maxHeight: "640px", objectPosition: "35% 50%" }}
+        />
+      </section>
+
+      <section style={{ maxWidth: "1376px", margin: "0 auto", boxSizing: "border-box", padding: "clamp(72px, 8vw, 112px) clamp(20px, 2.2vw, 32px)" }}>
+        <h2 data-m="rise 0" style={{ ...H2, marginBottom: "40px" }}>
+          Questions alumni get asked most
+        </h2>
+        <FaqList items={VISIBLE_FAQS.slice(0, 4)} />
+      </section>
+
+      <CtaSplit
+        bg={LIME}
+        image="student-hoodie"
+        alt="A student in an orange hoodie raising his hand in class"
         title="Your story could be next"
-        description="Six weeks from now, you could be the one telling this story. Apply today and start your MicroTech journey."
+        text="Six weeks from now, you could be the one telling this story. Apply today and start your MicroTech journey."
+        cta="Apply Now"
+        href={APPLY_URL}
       />
-    </>
+    </Motion>
   );
 }

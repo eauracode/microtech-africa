@@ -1,72 +1,58 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { CONTACT } from "@/lib/site-data";
+import { useActionState } from "react";
+import { sendContact, type ContactState } from "@/app/actions/contact";
+import { errorProps, FieldError, Honeypot, INPUT, LABEL } from "@/components/form-fields";
+
+const initial: ContactState = { status: "idle" };
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const firstName = form.get("firstName");
-    const lastName = form.get("lastName");
-    const email = form.get("email");
-    const message = form.get("message");
-
-    const subject = encodeURIComponent(`Enquiry from ${firstName} ${lastName}`);
-    const body = encodeURIComponent(`${message}\n\n— ${firstName} ${lastName} (${email})`);
-    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
-    setSent(true);
-  }
+  const [state, action, pending] = useActionState(sendContact, initial);
+  const e = state.errors ?? {};
+  const v = state.status === "error" ? state.values : undefined;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <label htmlFor="firstName" className="text-sm font-medium text-foreground">
-            First name
-          </label>
-          <Input id="firstName" name="firstName" required placeholder="Ada" />
-        </div>
-        <div className="space-y-1.5">
-          <label htmlFor="lastName" className="text-sm font-medium text-foreground">
-            Last name
-          </label>
-          <Input id="lastName" name="lastName" required placeholder="Lovelace" />
-        </div>
+    <form
+      action={action}
+      noValidate
+      style={{
+        background: "#FFFFFF",
+        border: "4px solid #101A4A",
+        margin: "clamp(24px, 4vw, 56px) clamp(20px, 3vw, 44px)",
+        padding: "clamp(22px, 2.6vw, 38px)",
+        display: "flex",
+        flexDirection: "column",
+        gap: "20px",
+        position: "relative",
+      }}
+    >
+      <Honeypot />
+      <label style={LABEL}>
+        Name
+        <input type="text" name="name" autoComplete="name" placeholder="Ada" required maxLength={100} defaultValue={v?.name} style={INPUT} {...errorProps("c-name-err", e.name)} />
+        <FieldError id="c-name-err" error={e.name} />
+      </label>
+      <label style={LABEL}>
+        Email
+        <input type="email" name="email" autoComplete="email" placeholder="you@email.com" required maxLength={254} defaultValue={v?.email} style={INPUT} {...errorProps("c-email-err", e.email)} />
+        <FieldError id="c-email-err" error={e.email} />
+      </label>
+      <label style={LABEL}>
+        Message
+        <textarea name="message" rows={3} placeholder="Tell us what you'd like to know" required maxLength={5000} defaultValue={v?.message} style={INPUT} {...errorProps("c-msg-err", e.message)} />
+        <FieldError id="c-msg-err" error={e.message} />
+      </label>
+      <div aria-live="polite">
+        {state.status !== "idle" && state.message ? <p className={state.status === "ok" ? "form-ok" : "form-alert"}>{state.message}</p> : null}
       </div>
-      <div className="space-y-1.5">
-        <label htmlFor="email" className="text-sm font-medium text-foreground">
-          Email
-        </label>
-        <Input id="email" name="email" type="email" required placeholder="you@email.com" />
-      </div>
-      <div className="space-y-1.5">
-        <label htmlFor="message" className="text-sm font-medium text-foreground">
-          Message
-        </label>
-        <Textarea
-          id="message"
-          name="message"
-          required
-          rows={4}
-          placeholder="Tell us what you'd like to know..."
-        />
-      </div>
-      <Button type="submit" size="lg" className="w-full rounded-full sm:w-auto">
-        Contact Us
-        <Send className="size-4" />
-      </Button>
-      {sent && (
-        <p className="text-sm text-primary">
-          Opening your email client to send this to our team — see you soon!
-        </p>
-      )}
+      <button
+        className="b"
+        type="submit"
+        disabled={pending}
+        style={{ font: "inherit", fontWeight: 700, alignSelf: "flex-start", background: "#0C5A06", color: "#FFFFFF", border: 0, padding: "15px 28px", cursor: "pointer" }}
+      >
+        {pending ? "Sending…" : "Contact Us"}
+      </button>
     </form>
   );
 }

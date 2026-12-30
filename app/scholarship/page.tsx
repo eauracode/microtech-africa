@@ -1,131 +1,122 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, CheckCircle2, GraduationCap, Laptop, PartyPopper } from "lucide-react";
-import { PageHero } from "@/components/page-hero";
-import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { CtaBand } from "@/components/cta-band";
-import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
-import { APPLY_FORM_URL, SCHOLARSHIP_BENEFITS, SCHOLARSHIP_COURSES } from "@/lib/site-data";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { AdireStrip } from "@/components/adire";
+import { ButtonLink, CtaSplit, DateList, H2, LEAD, PAD, SPLIT, SplitHero } from "@/components/blocks";
+import { Img } from "@/components/img";
+import { Motion } from "@/components/motion";
+import { APPLY_URL, COHORT, KEY_DATES, LIME, SCHOLARSHIP_BENEFITS, SCHOLARSHIP_PRIZES, SUN, TRACKS, textOn } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Scholarship | MicroTech Hub Africa",
-  description:
-    "90% scholarship slots available for the next MicroTech Hub Africa cohort, plus a chance to win a laptop and cash prizes. Choose from 8 in-demand tech courses.",
+  title: "90% Scholarship",
+  description: `${COHORT} scholarships are open: 90% off for 500 special applicants, a chance to win a free laptop, and cash prizes for top performers.`,
 };
+
+function Tick() {
+  return (
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" style={{ flex: "0 0 28px" }}>
+      <rect width="28" height="28" fill="#7BE04F" />
+      <path data-m="draw 200" strokeDasharray="24" d="M7 14.5l5 5L21.5 9" fill="none" stroke="#101A4A" strokeWidth="3.5" />
+    </svg>
+  );
+}
 
 export default function ScholarshipPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Cohort 7 · Scholarships Open"
-        title="90% scholarships. Real skills. A real shot at leveling up."
-        description="We're opening doors for the next cohort — and this time, it's bigger. With 90% scholarship slots available and a chance to win a laptop and other cash prizes, you don't have to break the bank to start your tech journey."
-      />
+    <Motion>
+      <SplitHero
+        bg={LIME}
+        title="90% scholarships. Real skills. A real shot."
+        image="scholarship-hero"
+        alt="A student with earphones attending an online class on her laptop from a balcony"
+        imageStyle={{ maxHeight: "760px", objectPosition: "88% 50%" }}
+      >
+        <p style={LEAD}>
+          {COHORT} scholarships are open, and this time it&apos;s bigger. You don&apos;t have to break the bank to start your tech journey.
+        </p>
+        <ButtonLink href={APPLY_URL}>Claim your spot</ButtonLink>
+      </SplitHero>
 
-      <section className="container-page pb-20 sm:pb-28">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <div>
-            <Reveal>
-              <h2 className="font-display text-2xl font-semibold text-foreground">
-                Courses you can choose from
-              </h2>
-            </Reveal>
-            <RevealGroup className="mt-5 flex flex-wrap gap-2.5">
-              {SCHOLARSHIP_COURSES.map((course) => (
-                <RevealItem key={course} y={10}>
-                  <Badge
-                    variant="secondary"
-                    className="rounded-full border border-border bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-transform hover:scale-105"
-                  >
-                    {course}
-                  </Badge>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-
-            <Reveal>
-              <h2 className="mt-12 font-display text-2xl font-semibold text-foreground">
-                What&apos;s included
-              </h2>
-            </Reveal>
-            <RevealGroup className="mt-5 grid gap-3.5 sm:grid-cols-2">
-              {SCHOLARSHIP_BENEFITS.map((benefit) => (
-                <RevealItem key={benefit} y={10} className="flex items-start gap-2.5 text-sm text-foreground/85">
-                  <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-primary" />
-                  {benefit}
-                </RevealItem>
-              ))}
-            </RevealGroup>
-
-            <Reveal className="mt-12 rounded-2xl border border-border bg-paper p-6 sm:p-8">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                This isn&apos;t just another program, it&apos;s a real shot at
-                leveling up your life. If you&apos;ve been waiting for a
-                sign, this is it.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-foreground">
-                You&apos;re one step away from transforming your tech career
-                courtesy of <span className="font-semibold">MicroTech Hub Africa</span>.
-                To officially claim your scholarship spot and secure your
-                place, keep an eye on your email — spots are limited.
-              </p>
-            </Reveal>
+      <section aria-label="What you could win" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
+        {SCHOLARSHIP_PRIZES.map((p, i) => (
+          <div key={p.title} data-m={`left ${i * 130}`} style={{ background: p.bg, color: textOn(p.bg), padding: "36px clamp(24px, 2.2vw, 32px) 40px" }}>
+            <h2 style={{ margin: 0, fontWeight: 800, fontSize: "clamp(38px, 4vw, 58px)", lineHeight: 0.98, letterSpacing: "-0.04em" }}>{p.title}</h2>
+            <p style={{ margin: "10px 0 0", fontSize: "20px" }}>{p.text}</p>
           </div>
-
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <Reveal delay={0.15} className="relative overflow-hidden rounded-3xl bg-primary p-8 text-primary-foreground">
-              <div
-                aria-hidden
-                className="absolute inset-0 animate-blob-drift-3 bg-[radial-gradient(circle_at_15%_10%,color-mix(in_oklch,var(--secondary)_40%,transparent),transparent_55%)]"
-              />
-              <div className="relative">
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
-                  <GraduationCap className="size-6" />
-                </div>
-                <h3 className="mt-5 font-display text-2xl font-semibold">
-                  500 special applicants get 90% off
-                </h3>
-                <ul className="mt-6 space-y-3 text-sm text-primary-foreground/85">
-                  <li className="flex items-center gap-2.5">
-                    <Laptop className="size-4.5 shrink-0 text-secondary" />
-                    Chance to win a free laptop
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <PartyPopper className="size-4.5 shrink-0 text-secondary" />
-                    Cash prizes for top performers
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <GraduationCap className="size-4.5 shrink-0 text-secondary" />
-                    Endorsed by Lagos State Ministry of Science &amp; Technology
-                  </li>
-                </ul>
-                <a
-                  href={APPLY_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "mt-8 h-12 w-full rounded-full bg-secondary text-base font-semibold text-secondary-foreground transition-transform hover:scale-105 hover:bg-secondary/90"
-                  )}
-                >
-                  Start Now
-                  <ArrowUpRight className="size-4" />
-                </a>
-                <p className="mt-3 text-center text-xs text-primary-foreground/70">
-                  Cohort 7 · Limited scholarship slots
-                </p>
-              </div>
-            </Reveal>
-          </aside>
-        </div>
+        ))}
       </section>
 
-      <CtaBand
+      <section style={SPLIT}>
+        <div style={{ padding: PAD, paddingTop: "clamp(64px, 8vw, 116px)", paddingBottom: "clamp(64px, 8vw, 116px)" }}>
+          <h2 data-m="rise 0" style={H2}>
+            What&apos;s included
+          </h2>
+          <ul style={{ margin: "36px 0 0", padding: 0, listStyle: "none", fontSize: "20px", fontWeight: 500 }}>
+            {SCHOLARSHIP_BENEFITS.map((b) => (
+              <li key={b} style={{ display: "flex", gap: "16px", alignItems: "flex-start", padding: "13px 0" }}>
+                <Tick />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Img
+          data-m="left 0"
+          name="instructor"
+          alt="A Nigerian instructor in a white kaftan teaching a live online class"
+          style={{ width: "100%", height: "100%", objectFit: "cover", minHeight: "380px", maxHeight: "860px", objectPosition: "48% 50%" }}
+        />
+      </section>
+
+      <section style={{ background: "#1B2472", color: "#FFFFFF", padding: PAD }}>
+        <h2 data-m="rise 0" style={H2}>
+          Courses you can choose from
+        </h2>
+        <ul
+          style={{
+            margin: "40px 0 0",
+            padding: 0,
+            listStyle: "none",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
+            gap: "0 40px",
+            fontSize: "clamp(22px, 2vw, 28px)",
+            fontWeight: 700,
+            letterSpacing: "-0.015em",
+          }}
+        >
+          {TRACKS.map((t) => (
+            <li key={t.slug} style={{ borderTop: "2px solid #6C78CF" }}>
+              <Link
+                href={`/training-tracks#${t.slug}`}
+                style={{ display: "block", lineHeight: 1.15, padding: "18px 0", color: "#FFFFFF", textDecoration: "none" }}
+              >
+                {t.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section style={{ padding: "clamp(64px, 7vw, 104px) clamp(20px, 2.2vw, 32px)" }}>
+        <h2 data-m="rise 0" style={H2}>
+          {COHORT} key dates
+        </h2>
+        <DateList items={KEY_DATES} />
+      </section>
+
+      <AdireStrip variant="b" height={72} />
+
+      <CtaSplit
+        bg={SUN}
+        image="hero-fist"
+        alt="A smiling young Nigerian man raising his fist in celebration"
         title="You snooze, you lose"
-        description="Check your email once you apply and confirm your spot fast — scholarship seats are given on a first-come, first-served basis."
-        buttonLabel="Claim Your Spot"
+        text="Check your email once you apply and confirm your spot fast. Scholarship seats are given on a first-come, first-served basis."
+        cta="Claim your spot"
+        href={APPLY_URL}
+        minHeight={360}
+        maxHeight={600}
       />
-    </>
+    </Motion>
   );
 }
