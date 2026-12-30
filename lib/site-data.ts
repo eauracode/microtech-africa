@@ -200,7 +200,7 @@ export const HOME_TRACKS: { slug: string; bg: string; pos: string; imageFirst: b
 ];
 
 export const STATS = [
-  { value: "3,000+", label: "Students trained" },
+  { value: "5,000+", label: "Students trained" },
   { value: "4.89", label: "Average course rating" },
 ];
 
